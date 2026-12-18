@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <title>SpecFlow AI — Project Component & Buying Link Finder</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;--bg:#0b0e14;--surface:#141924;--subtle:#1e2636;--border:#ffffff17;--text:#f3f6fc;--muted:#a6b2c7;--accent:#818cf8}
+    [data-theme="light"]{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--subtle:#eef2f9;--border:#0f172a18;--text:#0f172a;--muted:#475569;--accent:#4f46e5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 5%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 40%),var(--bg);color:var(--text);transition:.2s}
+    button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.topbar{height:76px;padding:16px max(20px,calc((100vw - 1060px)/2));display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:800;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0}
+    .btn,.pill,.card,.input{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px}.btn{padding:10px 14px;font-weight:650;font-size:13px}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.primary{background:var(--accent);border-color:var(--accent);color:white}.wrap{max-width:1000px;margin:40px auto;padding:0 20px 70px}
+    .hero{text-align:center;padding:35px 0 42px}.badge{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:9px 13px;border:1px solid var(--border);background:var(--surface);border-radius:999px}.dot{width:8px;height:8px;border-radius:50%;background:#34d399}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.045em;margin:24px 0 14px}.accent{color:var(--accent)}.intro{color:var(--muted);font-size:15px;max-width:610px;margin:0 auto 25px;line-height:1.7}
+    .search{max-width:760px;margin:auto;padding:14px;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:24px;box-shadow:0 20px 60px #0003}.search textarea{width:100%;resize:vertical;min-height:86px;padding:8px;border:0;outline:0;background:transparent;color:var(--text);font-size:15px}.search-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding:12px 4px 2px}.opts{display:flex;gap:8px;flex-wrap:wrap}.opts select{background:var(--subtle);color:var(--text);border:1px solid var(--border);padding:8px;border-radius:10px;font-size:12px}
+    .examples{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{padding:8px 12px;color:var(--muted);font-size:12px}.pill:hover{color:var(--accent);border-color:var(--accent)}
+    .results{display:none}.results.visible{display:block}.project-card{padding:22px;border-radius:22px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:800}.prompt{margin:7px 0 0;font-weight:600}.summary{display:flex;justify-content:space-between;gap:18px;padding:22px 0;border-bottom:1px solid var(--border)}.summary h2{margin:0 0 9px;font-size:25px}.summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;max-width:650px}.total{white-space:nowrap;text-align:right;color:var(--accent);font-size:22px;font-weight:800}
+    .components-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px}.components-head h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.part{background:var(--subtle);border:1px solid var(--border);border-radius:17px;padding:16px}.part h4{margin:0 0 5px;font-size:14px}.spec{font:11px ui-monospace,monospace;color:var(--muted)}.why{font-size:12px;color:var(--muted);line-height:1.55}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{color:var(--accent);font-size:11px;text-decoration:none;padding:6px 9px;border-radius:8px;background:color-mix(in srgb,var(--accent) 12%,transparent)}.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+    @media(max-width:620px){.topbar{padding:14px 16px}.wrap{margin:14px auto}.hero{padding:35px 0}.search-actions,.summary{align-items:flex-start;flex-direction:column}.total{text-align:left}.grid{grid-template-columns:1fr}.components-head{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚙ SpecFlow AI<small>Component & Link OS</small></div>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">☼ Theme</button>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="hero">
+      <div class="badge"><span class="dot"></span> Project component finder demo</div>
+      <h1>Describe your project.<br><span class="accent">Get parts & buying links.</span></h1>
+      <p class="intro">Explore a sample bill of materials with component specs, estimated prices, and retailer search links. This static demo does not call an AI service.</p>
+      <form class="search" id="searchForm">
+        <textarea id="prompt" aria-label="Project idea" placeholder="e.g., Build a solar-powered smart plant watering system with ESP32 and soil moisture sensor..."></textarea>
+        <div class="search-actions">
+          <div class="opts">
+            <select aria-label="Budget tier"><option>Budget (DIY)</option><option selected>Balanced</option><option>Pro / Industrial</option></select>
+            <select aria-label="Store region"><option selected>India</option><option>Global</option></select>
+          </div>
+          <button class="btn primary" type="submit">✦ Find Components</button>
+        </div>
+      </form>
+      <div class="examples">
+        <button class="pill example">Smart IoT Plant Watering System</button>
+        <button class="pill example">Obstacle Avoiding Arduino Robot Car</button>
+        <button class="pill example">Home Air Quality Monitor with OLED</button>
+      </div>
+    </section>
+    <section class="results" id="results" aria-live="polite">
+      <article class="card project-card">
+        <div class="eyebrow">Your Project Idea</div><p class="prompt" id="shownPrompt"></p>
+        <div class="summary">
+          <div><h2 id="title">Smart IoT Plant Watering System</h2><p>A microcontroller reads soil moisture and runs a pump when the plant needs water. This example BOM is provided for interface preview; verify compatibility and prices before purchasing.</p></div>
+          <div><div class="eyebrow">Estimated total</div><div class="total" id="total">₹1,460</div></div>
+        </div>
+        <div class="components-head"><h3>Required components & buying links</h3><span class="spec">5 sample parts</span></div>
+        <div class="grid" id="parts"></div>
+        <p class="hint">Prices and retailer links are estimates/search links, not live inventory or verified quotes.</p>
+      </article>
+    </section>
+  </main>
+  <script>
+    const components=[
+      {name:"ESP32 DevKit V1",spec:"Wi-Fi + Bluetooth · 3.3V logic · USB",price:450,why:"Main controller for sensor readings, Wi-Fi connectivity, and pump control.",q:"ESP32 DevKit V1"},
+      {name:"Capacitive Soil Moisture Sensor v1.2",spec:"Analog output · 3.3–5V",price:180,why:"Measures soil moisture without exposed metal probes that corrode quickly.",q:"capacitive soil moisture sensor v1.2"},
+      {name:"Mini Submersible Water Pump",spec:"3–6V DC ·  water tubing",price:250,why:"Moves water from the reservoir to the plant when the soil is dry.",q:"3V mini submersible water pump"},
+      {name:"Logic-Level N-MOSFET Module",spec:"3.3V GPIO compatible · low-side switch",price:180,why:"Switches the pump load safely; do not power the pump directly from a GPIO pin.",q:"logic level MOSFET module 3.3V"},
+      {name:"5V USB Power Supply",spec:"5V · 2A recommended",price:400,why:"Provides power for the controller and pump; confirm current requirements for the selected pump.",q:"5V 2A USB power supply"}
+    ];
+    const parts=document.getElementById("parts");
+    components.forEach(c=>{const el=document.createElement("article");el.className="part";const name=document.createElement("h4");name.textContent=c.name;const spec=document.createElement("div");spec.className="spec";spec.textContent=c.spec;const why=document.createElement("p");why.className="why";why.textContent=c.why;const links=document.createElement("div");links.className="links";[["Amazon.in","https://www.amazon.in/s?k="],["Robu.in","https://robu.in/?s="],["Wikipedia","https://en.wikipedia.org/wiki/Special:Search?search="]].forEach(([label,url])=>{const a=document.createElement("a");a.href=url+encodeURIComponent(c.q);a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.append(a)});const price=document.createElement("div");price.className="spec";price.textContent="Estimated: ₹"+c.price.toLocaleString("en-IN");el.append(name,spec,price,why,links);parts.append(el)});
+    document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const prompt=document.getElementById("prompt").value.trim();if(!prompt)return;document.getElementById("shownPrompt").textContent=prompt;document.getElementById("title").textContent=prompt.length>48?prompt.slice(0,45)+"…":prompt;document.getElementById("results").classList.add("visible");document.getElementById("hero").style.paddingBottom="20px";document.getElementById("results").scrollIntoView({behavior:"smooth"})});
+    document.querySelectorAll(".example").forEach(button=>button.addEventListener("click",()=>{document.getElementById("prompt").value=button.textContent;document.getElementById("searchForm").requestSubmit()}));
+    document.getElementById("themeBtn").addEventListener("click",()=>{const html=document.documentElement;html.dataset.theme=html.dataset.theme==="dark"?"light":"dark"});
+  </script>
+</body>
+</html>
